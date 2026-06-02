@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Community Event Portal</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    line-height:1.6;
+}
+
+header{
+    background:linear-gradient(lightpink);
+    color:white;
+    text-align:center;
+    padding:25px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.2);
+}
+
+header h1{
+    font-size:35px;
+}
+
+nav{
+    background:#222;
+    text-align:center;
+    padding:15px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:10px;
+    padding:10px 18px;
+    border-radius:5px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    background:#007bff;
+}
+
+section{
+    padding:30px;
+}
+
+#welcomeBanner{
+    background:linear-gradient(lightpink);
+    color:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+
+.highlight{
+    background:#fff3cd;
+    color:#d35400;
+    padding:10px;
+    margin-top:15px;
+    border-left:5px solid orange;
+    font-weight:bold;
+}
+
+.gallery-title{
+    text-align:center;
+    margin-bottom:20px;
+    font-size:30px;
+    color:#333;
+}
+
+table{
+    width:100%;
+    text-align:center;
+}
+
+td{
+    padding:15px;
+}
+
+.event-image{
+    width:220px;
+    height:150px;
+    border:4px solid #007bff;
+    border-radius:10px;
+    transition:0.4s;
+    object-fit:cover;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.event-image:hover{
+    transform:scale(1.08);
+    border-color:#28a745;
+}
+
+figcaption{
+    margin-top:8px;
+    font-weight:bold;
+    font-size:18px;
+}
+
+form{
+    width:60%;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+label{
+    font-weight:bold;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    background:#28a745;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#218838;
+}
+
+#confirmation{
+    display:block;
+    margin-top:15px;
+    color:green;
+    font-weight:bold;
+}
+
+#feeDisplay{
+    color:#007bff;
+    font-weight:bold;
+}
+
+video{
+    display:block;
+    margin:auto;
+    border:5px solid #444;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+#location{
+    background:#eef;
+    padding:10px;
+    border-radius:5px;
+    margin-top:15px;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+
+    <h1>Local Community Event Portal</h1>
+
+    <p>Connecting Residents with Community Activities</p>
+
+</header>
+
+<!-- Navigation -->
+<nav>
+
+    <a href="#home">Home</a>
+    <a href="#events">Events</a>
+    <a href="#contact">Contact</a>
+    <a href="help.html" target="_blank">Help</a>
+
+</nav>
+
+<!-- Home -->
+<section id="home">
+
+    <div id="welcomeBanner">
+
+        Welcome Resident!
+
+        <span style="color:yellow;font-weight:bold;">
+            Special Offer: Free Entry Today!
+        </span>
+
+    </div>
+
+    <p class="highlight">
+
+        Register now for upcoming community events and enjoy exclusive benefits.
+
+    </p>
+
+</section>
+
+<!-- Events Gallery -->
+<section id="events">
+
+    <h2 class="gallery-title">Community Event Gallery</h2>
+
+    <table>
+
+        <tr>
+
+            <td>
+                <figure>
+
+                    <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600"
+                         alt="Music Festival"
+                         title="Music Festival"
+                         class="event-image"
+                         ondblclick="enlargeImage(this)">
+
+                    <figcaption>Music Festival</figcaption>
+
+                </figure>
+            </td>
+
+            <td>
+                <figure>
+
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600"
+                         alt="Food Fair"
+                         title="Food Fair"
+                         class="event-image"
+                         ondblclick="enlargeImage(this)">
+
+                    <figcaption>Food Fair</figcaption>
+
+                </figure>
+            </td>
+
+            <td>
+                <figure>
+
+                    <img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=600"
+                         alt="Art Exhibition"
+                         title="Art Exhibition"
+                         class="event-image"
+                         ondblclick="enlargeImage(this)">
+
+                    <figcaption>Art Exhibition</figcaption>
+
+                </figure>
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>
+                <figure>
+
+                    <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=600"
+                         alt="Book Fair"
+                         title="Book Fair"
+                         class="event-image"
+                         ondblclick="enlargeImage(this)">
+
+                    <figcaption>Book Fair</figcaption>
+
+                </figure>
+            </td>
+
+            <td>
+                <figure>
+
+                    <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=600"
+                         alt="Sports Day"
+                         title="Sports Day"
+                         class="event-image"
+                         ondblclick="enlargeImage(this)">
+
+                    <figcaption>Sports Day</figcaption>
+
+                </figure>
+            </td>
+
+            <td>
+                <figure>
+
+                    <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=600"
+                         alt="Charity Run"
+                         title="Charity Run"
+                         class="event-image"
+                         ondblclick="enlargeImage(this)">
+
+                    <figcaption>Charity Run</figcaption>
+
+                </figure>
+            </td>
+
+        </tr>
+
+    </table>
+
+</section>
+
+<!-- Registration Form -->
+<section>
+
+<h2 align="center">Event Registration Form</h2>
+
+<form id="registrationForm">
+
+<label>Name</label>
+
+<input type="text"
+       placeholder="Enter Your Name"
+       required
+       autofocus>
+
+<label>Email</label>
+
+<input type="email"
+       placeholder="Enter Email"
+       required>
+
+<label>Date</label>
+
+<input type="date"
+       required>
+
+<label>Phone Number</label>
+
+<input type="text"
+       id="phone"
+       placeholder="Enter Phone Number"
+       onblur="validatePhone()">
+
+<label>Event Type</label>
+
+<select id="eventType" onchange="showFee()">
+
+<option value="">Select Event</option>
+<option value="100">Music Festival</option>
+<option value="150">Food Fair</option>
+<option value="200">Sports Day</option>
+
+</select>
+
+<p id="feeDisplay"></p>
+
+<label>Message / Feedback</label>
+
+<textarea id="feedback"
+          rows="5"
+          placeholder="Enter Message"
+          onkeyup="countCharacters()"></textarea>
+
+<p>Characters Typed: <span id="charCount">0</span></p>
+
+<button type="button"
+        onclick="submitForm()">
+
+    Register
+
+</button>
+
+<output id="confirmation"></output>
+
+</form>
+
+</section>
+
+<!-- Video Section -->
+<section>
+
+<h2 align="center">Event Promo Video</h2>
+
+<video width="700"
+       controls
+       autoplay
+       muted
+       oncanplay="videoReady()">
+
+<source src="https://www.w3schools.com/html/mov_bbb.mp4"
+        type="video/mp4">
+
+Your browser does not support the video tag.
+
+</video>
+
+<p align="center" id="videoMessage"></p>
+
+</section>
+
+<!-- Preferences -->
+<section>
+
+<h2>User Preferences</h2>
+
+<button onclick="clearPreferences()">
+
+    Clear Preferences
+
+</button>
+
+</section>
+
+<!-- Geolocation -->
+<section>
+
+<h2>Find Nearby Events</h2>
+
+<button onclick="findLocation()">
+
+    Find Nearby Events
+
+</button>
+
+<p id="location"></p>
+
+</section>
+
+<!-- Contact -->
+<section id="contact">
+
+<h2>Contact Us</h2>
+
+<p>Email: support@communityportal.com</p>
+
+<p>Phone: +91 9876543210</p>
+
+</section>
+
+<!-- Footer -->
+<footer>
+
+<p>© 2026 Local Community Event Portal</p>
+
+</footer>
+
+<script>
+
+function validatePhone(){
+
+    let phone=document.getElementById("phone").value;
+
+    if(phone.length<10){
+
+        alert("Invalid Phone Number");
+    }
+}
+
+function showFee(){
+
+    let fee=document.getElementById("eventType").value;
+
+    document.getElementById("feeDisplay").innerHTML=
+    "Selected Event Fee: ₹"+fee;
+
+    localStorage.setItem("preferredEvent",fee);
+}
+
+function submitForm(){
+
+    document.getElementById("confirmation").innerHTML=
+    "Registration Submitted Successfully!";
+}
+
+function enlargeImage(img){
+
+    if(img.style.width=="320px"){
+
+        img.style.width="220px";
+        img.style.height="150px";
+
+    }else{
+
+        img.style.width="320px";
+        img.style.height="220px";
+    }
+}
+
+function countCharacters(){
+
+    let count=
+    document.getElementById("feedback").value.length;
+
+    document.getElementById("charCount").innerHTML=count;
+}
+
+function videoReady(){
+
+    document.getElementById("videoMessage").innerHTML=
+    "Video Ready To Play";
+}
+
+function clearPreferences(){
+
+    localStorage.clear();
+
+    sessionStorage.clear();
+
+    alert("Preferences Cleared");
+}
+
+window.onload=function(){
+
+    let saved=
+    localStorage.getItem("preferredEvent");
+
+    if(saved){
+
+        document.getElementById("eventType").value=saved;
+
+        showFee();
+    }
+};
+
+function findLocation(){
+
+    let options={
+
+        enableHighAccuracy:true,
+        timeout:5000
+    };
+
+    navigator.geolocation.getCurrentPosition(
+
+        success,
+        error,
+        options
+    );
+}
+
+function success(position){
+
+    document.getElementById("location").innerHTML=
+
+    "Latitude: "+
+    position.coords.latitude+
+
+    "<br>Longitude: "+
+    position.coords.longitude;
+}
+
+function error(err){
+
+    document.getElementById("location").innerHTML=
+
+    "Location Error: "+err.message;
+}
+
+window.onbeforeunload=function(){
+
+    return "You have unsaved changes!";
+};
+
+</script>
+
+</body>
+</html>
